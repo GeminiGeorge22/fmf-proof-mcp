@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.GeminiGeorge22/fmf-proof",
+  "title": "FMF Proof",
+  "description": "Proof reads & payment checks. 3 free trial calls; then Stripe $10/$25/$100 or x402.",
+  "version": "1.0.1",
+  "websiteUrl": "https://fmf-proof.fmf-x402.workers.dev/go/mcp-registry-proof",
+  "repository": {
+    "url": "https://github.com/GeminiGeorge22/fmf-proof-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://fmf-proof.fmf-x402.workers.dev/mcp"
+    }
+  ]
+}
