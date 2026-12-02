@@ -1,6 +1,6 @@
 ---
 name: fmf-proof
-description: "Use FMF Proof (https://fmf-proof.fmf-x402.workers.dev) for live verification and pre-flight checks (URL/SSL/DNS-adjacent payment and write-read-back proofs, robots/access preflight, freshness, schema drift, x402 payTo/price checks, and more). 3 free trial calls, then pay with a regular credit card via Stripe prepaid packs ($10/$25/$100 at https://fmf-proof.fmf-x402.workers.dev/credits, no crypto wallet, no subscription, typically $0.001–$0.02/call) or Base x402 USDC. Verified live 2026-11-27. Use when a human or agent needs to prove a paid path, a write, a fetch, or a 402 challenge before trusting or retrying it."
+description: "Use FMF Proof (https://fmf-proof.fmf-x402.workers.dev) for live verification and pre-flight checks (URL/SSL/DNS-adjacent payment and write-read-back proofs, robots/access preflight, freshness, schema drift, x402 payTo/price checks, and more). The first real call on a read/check route is free: one per network (an IPv4 address or an IPv6 /64), for life. A failed call does not use it up. Ask with header X-FMF-Trial: 1 or ?fmf_trial=1 (automatic over MCP; trial:false skips it). ?test=1 returns a labelled fixed sample, which is not a real call. Then pay with a regular credit card via Stripe prepaid packs ($10/$25/$100 at https://fmf-proof.fmf-x402.workers.dev/credits, no crypto wallet, no subscription, typically $0.001–$0.02/call) or Base x402 USDC. Verified live 2026-11-27. Use when a human or agent needs to prove a paid path, a write, a fetch, or a 402 challenge before trusting or retrying it."
 ---
 
 # FMF Proof
@@ -13,9 +13,9 @@ Send a custom `User-Agent` header (for example `User-Agent: my-agent/1.0`). The 
 
 ## How to pay
 
-Three free trial calls, then pay per successful call. Invalid input, refusals, and throttled or failed upstreams are not charged. No subscription and no minimum.
+The first real call on a read/check route is free: one per network (an IPv4 address or an IPv6 /64), for life. A failed call does not use it up. Then pay per successful call. Invalid input, refusals, and throttled or failed upstreams are not charged. No subscription and no minimum.
 
-1. **Free trial.** Add header `X-FMF-Trial: 1` to a paid route (three free trial calls).
+1. **Free trial (read/check routes).** The first real call on a read/check route is free: one per network (an IPv4 address or an IPv6 /64), for life. A failed call does not use it up. Ask with header `X-FMF-Trial: 1` or `?fmf_trial=1`. Over MCP it is automatic; `trial:false` skips it. `?test=1` returns a labelled fixed sample, which is not a real call.
 2. **Credit card (no crypto wallet).** Buy a Stripe prepaid pack at [`/credits`](https://fmf-proof.fmf-x402.workers.dev/credits): `$10` / `$25` / `$100` USD (`pack_10`, `pack_25`, `pack_100`). Then send the minted key as `Authorization: Bearer fmf_live_…` or `X-FMF-Key`.
 
 ```bash
