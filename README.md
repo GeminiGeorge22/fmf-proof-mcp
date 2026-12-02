@@ -1,16 +1,16 @@
 # FMF Proof MCP
 
-Remote MCP server and skill for [FMF Proof](https://fmf-proof.fmf-x402.workers.dev): 32 live verification and pre-flight check tools (URL/access preflight, payment-path and payTo checks, write-read-back, freshness, schema drift, and more).
+Remote MCP server and skill for [FMF Proof](https://fmf-proof.fmf-x402.workers.dev?ref=github-readme-fmf-proof-mcp): 32 live verification and pre-flight check tools (URL/access preflight, payment-path and payTo checks, write-read-back, freshness, schema drift, and more).
 
-**The first real call on a read/check route is free** (one per network — an IPv4 address or an IPv6 /64 — for life; a failed call does not use it up). Then pay with a regular credit card via Stripe prepaid packs (`$10` / `$25` / `$100` at [the credits page](https://fmf-proof.fmf-x402.workers.dev/credits), no crypto wallet, no subscription). Base x402 USDC and Tempo mainnet MPP also work. Typical calls are `$0.001–$0.02`. Verified live 2026-11-27.
+**The first real call on a read/check route is free** (one per network — an IPv4 address or an IPv6 /64 — for life; a failed call does not use it up). Then pay with a regular credit card via Stripe prepaid packs (`$10` / `$25` / `$100` at [the credits page](https://fmf-proof.fmf-x402.workers.dev/credits?ref=github-readme-fmf-proof-mcp), no crypto wallet, no subscription). Base x402 USDC and Tempo mainnet MPP also work. Typical calls are `$0.001–$0.02`. Verified live 2026-11-27.
 
-- Docs: https://fmf-proof.fmf-x402.workers.dev/docs
-- OpenAPI: https://fmf-proof.fmf-x402.workers.dev/openapi.json
-- llms.txt: https://fmf-proof.fmf-x402.workers.dev/llms.txt
-- MCP: https://fmf-proof.fmf-x402.workers.dev/mcp
-- Credits (card): https://fmf-proof.fmf-x402.workers.dev/credits
-- Terms: https://fmf-proof.fmf-x402.workers.dev/terms
-- Refund policy: https://fmf-proof.fmf-x402.workers.dev/refund
+- Docs: https://fmf-proof.fmf-x402.workers.dev/docs?ref=github-readme-fmf-proof-mcp
+- OpenAPI: https://fmf-proof.fmf-x402.workers.dev/openapi.json?ref=github-readme-fmf-proof-mcp
+- llms.txt: https://fmf-proof.fmf-x402.workers.dev/llms.txt?ref=github-readme-fmf-proof-mcp
+- MCP: https://fmf-proof.fmf-x402.workers.dev/mcp?ref=github-readme-fmf-proof-mcp
+- Credits (card): https://fmf-proof.fmf-x402.workers.dev/credits?ref=github-readme-fmf-proof-mcp
+- Terms: https://fmf-proof.fmf-x402.workers.dev/terms?ref=github-readme-fmf-proof-mcp
+- Refund policy: https://fmf-proof.fmf-x402.workers.dev/refund?ref=github-readme-fmf-proof-mcp
 
 This repository is a thin client pack (skill + copy-paste config). The API itself is the hosted endpoint above.
 
@@ -47,7 +47,7 @@ Package: https://www.npmjs.com/package/fmf-x402 · Funding: https://tools.fmf-x4
 ## Pay with a card (Stripe prepaid credits)
 
 ```bash
-curl -sS -X POST https://fmf-proof.fmf-x402.workers.dev/v1/credits/checkout \
+curl -sS -X POST https://fmf-proof.fmf-x402.workers.dev/v1/credits/checkout?ref=github-readme-fmf-proof-mcp \
   -H 'content-type: application/json' \
   -d '{"packId":"pack_10"}'
 ```
@@ -55,21 +55,21 @@ curl -sS -X POST https://fmf-proof.fmf-x402.workers.dev/v1/credits/checkout \
 Open the returned Stripe Checkout URL, pay, and store the `fmf_live_…` key (it is shown once). Then:
 
 ```bash
-curl -sS -X POST https://fmf-proof.fmf-x402.workers.dev/v1/web/access-preflight \
+curl -sS -X POST https://fmf-proof.fmf-x402.workers.dev/v1/web/access-preflight?ref=github-readme-fmf-proof-mcp \
   -H 'content-type: application/json' \
   -H 'User-Agent: my-agent/1.0' \
   -H 'Authorization: Bearer fmf_live_YOUR_KEY' \
   -d '{"url":"https://example.com/"}'
 ```
 
-Check balance: `GET https://fmf-proof.fmf-x402.workers.dev/v1/credits/balance` with the same key. Packs: `pack_10` (`$10`), `pack_25` (`$25`), `pack_100` (`$100`).
+Check balance: `GET https://fmf-proof.fmf-x402.workers.dev/v1/credits/balance?ref=github-readme-fmf-proof-mcp` with the same key. Packs: `pack_10` (`$10`), `pack_25` (`$25`), `pack_100` (`$100`).
 
 ## Free trial on read/check routes
 
 The first real call on a read/check route is free: one per network (an IPv4 address or an IPv6 /64), for life. A failed call does not use it up. Ask with header `X-FMF-Trial: 1` or `?fmf_trial=1`. Over MCP it is automatic; `trial:false` skips it. `?test=1` returns a labelled fixed sample, which is not a real call.
 
 ```bash
-curl -sS -X POST https://fmf-proof.fmf-x402.workers.dev/v1/web/access-preflight \
+curl -sS -X POST https://fmf-proof.fmf-x402.workers.dev/v1/web/access-preflight?ref=github-readme-fmf-proof-mcp \
   -H 'content-type: application/json' \
   -H 'User-Agent: my-agent/1.0' \
   -H 'X-FMF-Trial: 1' \
@@ -84,7 +84,7 @@ Add this to your MCP settings (Streamable HTTP). `tools/list` is free; `tools/ca
 {
   "mcpServers": {
     "fmf-proof": {
-      "url": "https://fmf-proof.fmf-x402.workers.dev/mcp"
+      "url": "https://fmf-proof.fmf-x402.workers.dev/mcp?ref=github-readme-fmf-proof-mcp"
     }
   }
 }
@@ -101,7 +101,7 @@ Skill source: [`SKILL.md`](./SKILL.md).
 ## curl (unpaid 402 probe, not charged)
 
 ```bash
-curl -i -X POST https://fmf-proof.fmf-x402.workers.dev/v1/web/access-preflight \
+curl -i -X POST https://fmf-proof.fmf-x402.workers.dev/v1/web/access-preflight?ref=github-readme-fmf-proof-mcp \
   -H 'content-type: application/json' \
   -H 'User-Agent: my-agent/1.0' \
   -d '{"url":"https://example.com/"}'
@@ -110,7 +110,7 @@ curl -i -X POST https://fmf-proof.fmf-x402.workers.dev/v1/web/access-preflight \
 Pay the 402 automatically with the official client:
 
 ```bash
-npx mppx https://fmf-proof.fmf-x402.workers.dev/v1/web/access-preflight \
+npx mppx https://fmf-proof.fmf-x402.workers.dev/v1/web/access-preflight?ref=github-readme-fmf-proof-mcp \
   -X POST -H 'content-type: application/json' -d '{"url":"https://example.com/"}'
 ```
 
