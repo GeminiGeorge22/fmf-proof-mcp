@@ -14,6 +14,36 @@ Remote MCP server and skill for [FMF Proof](https://fmf-proof.fmf-x402.workers.d
 
 This repository is a thin client pack (skill + copy-paste config). The API itself is the hosted endpoint above.
 
+## Official npm client (4 routes)
+
+`fmf-x402` is the official FMF Tools npm client and local MCP server. It covers only these four paid routes: text embeddings (`mpp-ai/embeddings`, $0.001), DNS lookup (`mpp-tools/dns-lookup`, $0.001), order-export reconcile (`order-export-reconciler/reconcile-tabular`, $0.001), and HTTP response headers (`mpp-tools/http-headers`, $0.001). It does not ship a key; set `FMF_PRIVATE_KEY` in the environment.
+
+Install:
+
+```bash
+npm i fmf-x402
+# local MCP server:
+npx -y fmf-x402-mcp
+```
+
+Cursor / Claude Desktop:
+
+```json
+{
+  "mcpServers": {
+    "fmf-x402": {
+      "command": "npx",
+      "args": ["-y", "fmf-x402-mcp"],
+      "env": { "FMF_PRIVATE_KEY": "0xyourkey" }
+    }
+  }
+}
+```
+
+The first real call on a read/check route is free: one per network (IPv4 or IPv6 /64), for life; a failed call doesn't use it; ask with header `X-FMF-Trial: 1` or `?fmf_trial=1`; automatic over MCP; `trial:false` skips; `?test=1` is a labelled sample.
+
+Package: https://www.npmjs.com/package/fmf-x402 · Funding: https://tools.fmf-x402.workers.dev/funds?ref=github-fmf-proof-mcp · Directory: https://tools.fmf-x402.workers.dev/?ref=github-fmf-proof-mcp
+
 ## Pay with a card (Stripe prepaid credits)
 
 ```bash
